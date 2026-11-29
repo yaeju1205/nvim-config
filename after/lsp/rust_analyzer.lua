@@ -14,14 +14,17 @@ return {
                 -- lifetimeElisionHints = { enable = "always" },
                 typeHints = { enable = true },
             },
-
             cargo = {
+                loadOutDirsFromCheck = true,
                 allTargets = false,
             },
             check = {
+                workspace = false,
                 allTargets = false,
-                extraArgs = { "--target", "aarch64-unknown-none-softfloat" },
             },
+            diagnostics = {
+                disabled = { "unresolved-proc-macro" },
+            }
         },
     },
 }
