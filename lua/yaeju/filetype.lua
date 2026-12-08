@@ -4,5 +4,7 @@ vim.filetype.add({
         x   = "cpp",
         tpp = "cpp",
         txx = "cpp",
+        elc = "elc",
     },
 })
+
