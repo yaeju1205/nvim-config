@@ -15,6 +15,9 @@ vim.opt.updatetime = 500
 
 vim.opt.laststatus = 3
 
+-- no tab line: the statusline tells the tab when there is more than one
+vim.opt.showtabline = 0
+
 vim.opt.incsearch = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true

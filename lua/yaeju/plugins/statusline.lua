@@ -54,8 +54,12 @@ vim.plugin.namespace("yaeju-statusline", function()
             local error_icon = vim.g.icons_style == "ascii" and "E" or " "
             local warn_icon = vim.g.icons_style == "ascii" and "W" or " "
 
+            local tabs = vim.fn.tabpagenr("$")
+            local tab_text = tabs > 1 and (vim.fn.tabpagenr() .. "/" .. tabs .. "  ") or ""
+
             return table.concat({
                 "  ",
+                tab_text,
                 branch_text,
                 "  ",
                 file_icon_text .. " " .. file_path,

@@ -74,6 +74,9 @@ vim.plugin.namespace("yaeju-finder", function()
                 ),
             })
         end, { desc = "FZF Files" })
+        -- the open buffers, terminals too by their title; ctrl-x closes the one picked
+        vim.keymap.set("n", "<leader>fo", fzf_lua.buffers, { desc = "FZF Open Buffers" })
+        vim.keymap.set("n", "<leader>ft", fzf_lua.tabs, { desc = "FZF Tabs" })
         vim.keymap.set('n', '<leader>fb', fzf_lua.diagnostics_document, { desc = "Buffer Diagnostics" })
         vim.keymap.set('n', '<leader>fd', fzf_lua.diagnostics_workspace, { desc = "Workspace Diagnostics" })
     end)
