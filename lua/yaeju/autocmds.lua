@@ -86,3 +86,37 @@ vim.api.nvim_create_autocmd("User", {
         end
     end,
 })
+
+-- a terminal buffer is named by the title its program sets (fish's folder, the command
+-- running), so buffer lists show it instead of term://~//12345:/usr/bin/fish. The number
+-- keeps two terminals with one title apart
+local function name_terminal(buf)
+    if not vim.api.nvim_buf_is_valid(buf) or vim.bo[buf].buftype ~= "terminal" then
+        return
+    end
+
+    local name = "term://" .. (vim.b[buf].term_title or "terminal") .. " #" .. buf
+    local old = vim.api.nvim_buf_get_name(buf)
+
+    if old == name then
+        return
+    end
+
+    pcall(vim.api.nvim_buf_set_name, buf, name)
+
+    -- set_name leaves the old name behind as an empty buffer, as :file does
+    local stale = vim.fn.bufnr("^" .. vim.fn.escape(old, "\\/.*$^~[]") .. "$")
+
+    if stale > 0 and stale ~= buf and not vim.api.nvim_buf_is_loaded(stale) then
+        pcall(vim.api.nvim_buf_delete, stale, { force = true })
+    end
+end
+
+-- the title is set after the shell starts and changes with each command
+vim.api.nvim_create_autocmd({ "TermOpen", "TermRequest", "TermLeave", "BufEnter", "BufLeave" }, {
+    callback = function(args)
+        vim.defer_fn(function()
+            name_terminal(args.buf)
+        end, 100)
+    end,
+})
