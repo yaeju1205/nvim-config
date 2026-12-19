@@ -2,7 +2,7 @@ return {
     cmd = { "rust-analyzer" },
     root_markers = {
         "rust-project.json",
-        ".git"
+        ".git",
     },
     settings = {
         ["rust-analyzer"] = {

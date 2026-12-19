@@ -9,13 +9,11 @@ vim.plugin.namespace("yaeju-finder", function()
 
     vim.plugin.install("ibhagwan/fzf-lua")(function()
         local winopts = {
-            backdrop = 70,
-            border = vim.g.border_style,
-            width = 0.7,
-            height = 0.5,
-            row = 0.4,
+            -- float 없이 새 탭에 전체 화면으로 열기
+            -- ("enew" 는 fzf 터미널 버퍼가 jumplist 에 남아 <C-o> 가 꼬임)
+            split = "tabnew",
             preview = {
-                hidden = "hidden",
+                hidden = false,
                 border = vim.g.border_style,
                 delay = 5,
                 title_pos = "left",
@@ -37,8 +35,22 @@ vim.plugin.namespace("yaeju-finder", function()
         }
 
         local fzf_lua = require("fzf-lua")
+        -- the only setup of fzf-lua: a second one starts again from the defaults. The colors
+        -- name highlight groups, read each time a picker opens, so the theme may load later
         fzf_lua.setup({
             winopts = winopts,
+            fzf_colors = {
+                ["fg"] = { "fg", "Normal" },
+                ["bg"] = "-1",
+                ["hl"] = { "fg", "Keyword" },
+                ["fg+"] = { "fg", "Normal" },
+                ["bg+"] = { "bg", "Visual" },
+                ["hl+"] = { "fg", "Function" },
+                ["pointer"] = { "fg", "Identifier" },
+                ["info"] = { "fg", "Comment" },
+                ["prompt"] = { "fg", "Keyword" },
+                ["marker"] = { "fg", "String" },
+            },
             diagnostics = {
                 multiline = true,
             }

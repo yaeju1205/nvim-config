@@ -29,6 +29,16 @@ vim.plugin.namespace("yaeju-statusline", function()
             local file_icon_text = highlight_string(file_icon_hl, file_icon)
             local file_path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":p:.")
 
+            -- a terminal shows the title its program sets, like fish's folder or the command
+            -- running, not term://~//12345:/usr/bin/fish; % would be read as a statusline item
+            if vim.bo.buftype == "terminal" then
+                local term_icon, term_icon_hl = vim.icons.get("filetype", "terminal")
+
+                file_icon_text = highlight_string(term_icon_hl, term_icon)
+                file_path = (vim.b.term_title or "terminal"):gsub("%%", "%%%%")
+                file_type = "term"
+            end
+
             local branch = vim.b.gitsigns_status_dict
             local branch_text = ""
             if branch and branch.head and branch.head ~= "" then

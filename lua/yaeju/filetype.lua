@@ -8,3 +8,7 @@ vim.filetype.add({
     },
 })
 
+-- elc's syntax, from `make install` in elc, so it updates with elc
+if vim.fn.isdirectory("/usr/local/share/elc/vim") == 1 then
+    vim.opt.runtimepath:append("/usr/local/share/elc/vim")
+end

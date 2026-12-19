@@ -18,4 +18,6 @@ vim.plugin.namespace("yaeju-tools", function()
             },
         })
     end)
+
+    vim.plugin.install("Nymphium/vim-koka")()
 end)

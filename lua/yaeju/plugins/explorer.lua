@@ -35,7 +35,7 @@ vim.plugin.namespace("yaeju-explorer", function()
         vim.keymap.set(
             "n",
             "<leader>e",
-            oil.open_float,
+            oil.open,
             { desc = "oil.nvim: Open float expolorer" }
         )
     end
