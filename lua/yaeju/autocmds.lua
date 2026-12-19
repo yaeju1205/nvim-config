@@ -69,18 +69,33 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
     end,
 })
 
+-- a file deleted or moved in oil takes its buffer along, so no buffer is left for a file
+-- that is gone (saving it would bring the file back). Oil hands over a list, data.actions
 vim.api.nvim_create_autocmd("User", {
     pattern = "OilActionsPost",
     callback = function(args)
-        local action = args.data.action
-        if action and action.type == "delete" then
-            local entry_path = action.entry.path or action.entry.name
+        if args.data.err then
+            return
+        end
 
-            for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-                local buf_name = vim.api.nvim_buf_get_name(bufnr)
-                if buf_name == entry_path then
-                    vim.api.nvim_buf_delete(bufnr, { force = true })
-                    break
+        local util = require("oil.util")
+
+        for _, action in ipairs(args.data.actions or {}) do
+            local _, path = util.parse_url(action.url or action.src_url or "")
+            local buf = path and vim.fn.bufnr("^" .. vim.fn.escape(path, "\\/.*$^~[]") .. "$") or -1
+
+            if buf > 0 and action.type == "delete" then
+                pcall(vim.api.nvim_buf_delete, buf, { force = true })
+            elseif buf > 0 and action.type == "move" then
+                local _, dest = util.parse_url(action.dest_url)
+
+                pcall(vim.api.nvim_buf_set_name, buf, dest)
+
+                -- read it back from its new name, unless there are edits not yet saved
+                if not vim.bo[buf].modified then
+                    vim.api.nvim_buf_call(buf, function()
+                        vim.cmd("silent! edit!")
+                    end)
                 end
             end
         end
