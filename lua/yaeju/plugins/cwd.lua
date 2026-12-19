@@ -1,51 +1,15 @@
--- one tab is one project: each tab has its own folder (:tcd), so terminals, searches and
--- the explorer of a tab work in its project
+-- each tab has its own folder (:tcd), so terminals, searches and the explorer of a tab
+-- work in its project
 vim.plugin.namespace("yaeju-cwd", function()
-    -- a tab with only an empty buffer can take the project itself, else a new tab does
-    local function is_empty_tab()
-        local wins = vim.api.nvim_tabpage_list_wins(0)
-
-        if #wins ~= 1 then
-            return false
-        end
-
-        local buf = vim.api.nvim_win_get_buf(wins[1])
-
-        return vim.api.nvim_buf_get_name(buf) == "" and not vim.bo[buf].modified
-            and vim.api.nvim_buf_line_count(buf) <= 1 and vim.bo[buf].buftype == ""
-    end
-
-    local function open_project(dir)
-        if not is_empty_tab() then
-            vim.cmd.tabnew()
-        end
-
-        vim.cmd.tcd(vim.fn.fnameescape(dir))
-        require("oil").open(dir)
-    end
-
-    -- the folders of vim.g.project_directory
-    local function projects()
-        local out = {}
-
-        for name, kind in vim.fs.dir(vim.g.project_directory) do
-            if kind == "directory" and not name:match("^%.") then
-                table.insert(out, name)
-            end
-        end
-
-        table.sort(out)
-
-        return out
-    end
+    local project = require("yaeju.project")
 
     vim.keymap.set("n", "<leader>p", function()
-        require("fzf-lua").fzf_exec(projects(), {
+        require("fzf-lua").fzf_exec(project.list(), {
             prompt = "Project> ",
             actions = {
                 ["default"] = function(selected)
                     if selected[1] then
-                        open_project(vim.g.project_directory .. "/" .. selected[1])
+                        project.open(vim.g.project_directory .. "/" .. selected[1])
                     end
                 end,
             },
