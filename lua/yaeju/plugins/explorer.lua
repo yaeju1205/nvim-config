@@ -65,18 +65,6 @@ vim.plugin.namespace("yaeju-explorer", function()
             { desc = "oil.nvim: Open expolorer" }
         )
 
-        -- moving in oil moves the tab's folder too, like cd in a shell; a float is only a look
-        vim.api.nvim_create_autocmd("BufEnter", {
-            pattern = "oil://*",
-            callback = function()
-                local dir = oil.get_current_dir()
-
-                if dir and vim.api.nvim_win_get_config(0).relative == "" then
-                    vim.cmd.tcd(vim.fn.fnameescape(dir))
-                end
-            end,
-        })
-
         vim.keymap.set("n", "<leader>fj", function()
             jump(vim.fn.getcwd())
         end, { desc = "FZF Jump to a folder" })
