@@ -1,5 +1,0 @@
-vim.plugin.namespace("yaeju-peekup", function()
-    vim.plugin.install("gennaro-tedesco/nvim-peekup")(function()
-        require("warp").setup()
-    end)
-end)
