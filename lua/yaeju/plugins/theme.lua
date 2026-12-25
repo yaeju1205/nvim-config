@@ -1,5 +1,5 @@
 vim.plugin.namespace("yaeju-theme", function()
-    -- vim.plugin.disable_namespace("yaeju-theme-blossom")
+    vim.plugin.disable_namespace("yaeju-theme-blossom")
     vim.plugin.namespace("yaeju-theme-blossom", function()
         vim.plugin.install("yaeju1205/blossom.vim")(function()
             vim.cmd.colorscheme("blossom")
@@ -36,4 +36,6 @@ vim.plugin.namespace("yaeju-theme", function()
             vim.cmd.colorscheme("koda")
         end)
     end)
+
+    vim.cmd.colorscheme("koehler")
 end)
