@@ -1,5 +1,0 @@
-vim.plugin.namespace("yaeju-treesitter", function()
-    vim.plugin.install("nvim-treesitter/nvim-treesitter")(function()
-        require("nvim-treesitter").setup()
-    end)
-end)

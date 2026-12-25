@@ -25,13 +25,6 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-    pattern = { 'luau' },
-    callback = function()
-        vim.treesitter.start()
-    end
-})
-
 vim.api.nvim_create_autocmd("BufReadPre", {
     pattern = { "*.o" },
     callback = function()
